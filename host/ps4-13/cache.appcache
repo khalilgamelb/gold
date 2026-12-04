@@ -1,0 +1,32 @@
+CACHE MANIFEST
+# Khalil Game purple rebrand 2026-12-04-v1
+# Omar Center 2026-11-03 embedded-v1
+# rev 20260925-skipjb2
+
+index.html
+jb.html
+jb.js
+core.js
+mem.js
+int64.js
+ps4_offsets.js
+rpc_worker.js
+payload2.bin
+goldhen.bin
+patches/1302.bin
+patches/1350.bin
+patches/1352.bin
+core.js?v=10
+jb.js?v=19
+
+../../khalillogo.png
+
+NETWORK:
+*
+
+FALLBACK:
+index.html index.html
+jb.html jb.html
+# Omar Center 2026-09-28
+
+# OMAR CENTER runtime branding 2026-09-28-r2

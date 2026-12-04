@@ -1,0 +1,61 @@
+<!doctype html>
+<html manifest="offline.appcache" lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b18">
+  <meta name="description" content="Khalil Game — بوابة PS4 للإصدارات من 13.00 إلى 14.02، وملفات GoldHEN المحلية حسب الإصدار.">
+  <title>Khalil Game | بوابة PS4</title>
+  <link rel="icon" type="image/png" href="khalillogo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <main>
+      <h1 class="sr-only" id="page-title">Khalil Game — بوابة تشغيل PS4</h1>
+      <div class="brand-artwork">
+        <img src="khalillogo.png" alt="Khalil Game">
+      </div>
+      <div class="offline-info" role="status" aria-live="polite"><span id="offline-status">جارٍ فحص الحفظ دون إنترنت…</span><button id="offline-reload" type="button" hidden>تحميل النسخة المحفوظة الجديدة</button></div>
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="route-column">
+          <div id="desktop-preview" class="preview-selector" hidden>
+            <label for="preview-firmware">معاينة طريقة التشغيل لإصدار:</label>
+            <select id="preview-firmware" dir="ltr">
+              <option value="14.02">14.02</option>
+              <option value="14.00">14.00</option>
+              <option value="13.52">13.52</option>
+              <option value="13.50">13.50</option>
+              <option value="13.04">13.04</option>
+              <option value="13.02">13.02</option>
+              <option value="13.00">13.00</option>
+            </select>
+          </div>
+
+          <div id="method-choice" hidden><label for="launch-method">طريقة التشغيل:</label> <select id="launch-method"><option value="auto">المسار الحالي</option><option value="afterglow">Afterglow — خيار إضافي</option></select></div>
+          <div class="launch-info" aria-live="polite">
+            <div class="launch-heading"><strong id="route-title">طريقة التشغيل</strong><span id="route-status" class="route-status"></span></div>
+            <p id="route-detail">تُحدَّد حسب إصدار جهازك.</p>
+          </div>
+        </div>
+        <div class="action-column">
+          <button id="launch" class="primary-action" type="button" disabled><span class="play-icon" aria-hidden="true">▶</span><span id="launch-label">انتظر قراءة الإصدار</span></button>
+          <p class="launch-caption" id="launch-caption">يبدأ التشغيل داخل هذه الواجهة.</p>
+          <p id="action-message" class="action-message" role="status"></p>
+          <noscript><p class="notice">فعّل JavaScript في المتصفح حتى يتم التعرّف على الإصدار وإظهار زر التشغيل.</p></noscript>
+        </div>
+
+      </section>
+
+      <section id="run-panel" class="run-panel" hidden aria-label="حالة تشغيل GoldHEN">
+        <p class="run-heading">Khalil Game — متابعة التشغيل</p>
+        <iframe id="run-frame" title="خطوات تشغيل GoldHEN ونتيجتها" referrerpolicy="same-origin"></iframe>
+      </section>
+    </main>
+
+    <footer><span>Khalil Game <span class="footer-divider">/</span> بوابة PS4</span></footer>
+  </div>
+  <script src="assets/offline.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

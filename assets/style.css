@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+html{background:#100b18;color:#f4effa;font:16px Tahoma,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:#100b18}
+a{color:#d7a8ff;text-decoration:none}
+button,select{font:inherit}
+button,a,select{-webkit-tap-highlight-color:transparent}
+button:focus,a:focus,select:focus{outline:3px solid #d6b3ff;outline-offset:5px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0)}
+.shell{max-width:1500px;margin:0 auto;padding:0 30px}
+.brand-artwork{margin:0 -30px;border-bottom:1px solid #69458f;background:#100b18}
+.brand-artwork img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
+.workspace{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid #49335f}
+.device-column{width:26%;padding-left:24px}
+.route-column{width:40%;padding:0 24px;border-right:1px solid #49335f;border-left:1px solid #49335f}
+.action-column{width:34%;padding-right:24px}
+.device{padding:0}
+.range-note{font-size:14px;line-height:1.8;color:#c7b2dc;margin:0 0 10px}.range-note b{display:inline-block;color:#e3c7ff;white-space:nowrap}
+.device-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#ded4e8;flex-wrap:wrap}
+.badge{background:#30223e;color:#e2c7ff;font-size:12px;line-height:1.6;padding:3px 8px;border-radius:4px;margin:3px 0 3px 8px}
+.badge.detected{background:#18362e;color:#b5e7d6}
+.badge.unsupported{background:#39244b;color:#e3c7ff}
+.version{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:3px}
+#firmware{font:700 42px Arial,sans-serif;color:#d3a5ff;letter-spacing:1px}
+.version-label{margin-right:12px;font-size:14px;color:#bfb1cc;line-height:1.7}
+.device p{font-size:14px;color:#bfb1cc;line-height:1.8;margin:7px 0 0}
+.preview-selector{display:flex;justify-content:space-between;align-items:center;color:#cdbfde;font-size:14px;margin:0 0 12px}
+.preview-selector label{padding-left:12px}
+select{color:#f0dfff;background:#21162b;border:1px solid #69458f;border-radius:6px;padding:7px 12px;min-width:106px;min-height:42px}
+.launch-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.launch-heading strong{font-size:20px;color:#e3c7ff;line-height:1.6}
+.route-status{font-size:12px;color:#d5c8e0;border:1px solid #69458f;padding:3px 8px;border-radius:4px;line-height:1.5;margin:3px 0}
+.launch-info p{font-size:14px;line-height:1.8;color:#bfb1cc;margin:7px 0 0}
+.primary-action{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #ddb5ff;border-radius:8px;background:linear-gradient(135deg,#d9a8ff,#963fe0);color:#180b22;font-size:19px;font-weight:bold;min-height:64px;padding:14px 12px;cursor:pointer;box-shadow:0 4px 26px rgba(168,85,247,.22)}
+.primary-action:hover{background:#c78aff}
+.primary-action:disabled{background:#30243c;border-color:#73558b;color:#ded1e8;box-shadow:none;cursor:default}
+.play-icon{font:18px Arial,sans-serif;margin-left:12px}
+.launch-caption{margin:10px 0 0;font-size:13px;line-height:1.8;color:#b5a5c4;text-align:center}
+.action-message{color:#e3c7ff;line-height:1.8;font-size:14px;margin:8px 0 0;min-height:0}
+.guide{display:flex;border-bottom:1px solid #49335f;padding:17px 0}
+.guide-item{width:33.333%;display:flex;align-items:center;padding:0 24px;border-left:1px solid #49335f}
+.guide-item:first-child{padding-right:0}.guide-item:last-child{border-left:0}
+.step-number{color:#b276e5;font:22px Arial,sans-serif;margin-left:16px}
+.guide h2{font-size:14px;line-height:1.6;margin:0 0 2px;font-weight:normal;color:#ded4e8}
+.guide p{font-size:13px;color:#b5a5c4;line-height:1.8;margin:0}
+.notes{padding:15px 0;color:#b5a5c4;font-size:13px;line-height:1.9}
+.notes>p{margin:0 0 5px}.notes strong{color:#ded4e8;font-weight:normal}
+.text-button{padding:6px 0;border:0;color:#d7a8ff;background:none;cursor:pointer;font-size:14px}
+.text-button span{display:inline-block;margin-right:12px}
+.help{background:#1b1224;border:1px solid #69458f;border-radius:8px;padding:18px 22px;margin-top:12px;font-size:15px;line-height:2;color:#d5c8e0}
+.help p{margin:0 0 12px}.help ul{padding-right:20px;margin:0 0 13px}.help li{margin-bottom:8px}.help strong{font-weight:bold;color:#f0dfff}
+.source-links{display:flex;flex-wrap:wrap}.source-links a{display:inline-block;margin-left:24px;margin-bottom:5px;text-decoration:underline}
+.checked{font-size:12px;color:#b5a5c4;margin-top:8px!important}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #49335f;color:#c7b2dc;padding:17px 0 22px;font-size:13px;line-height:1.8}
+.footer-divider{margin:0 9px;color:#9e70c1}
+.notice{color:#e3c7ff;font-size:16px;line-height:1.8}
+@media(min-width:1700px){.shell{max-width:1640px}.workspace{padding:27px 0}.device-column{width:24%}.route-column{width:42%}.launch-info p,.device p{font-size:16px}.primary-action{font-size:22px}#firmware{font-size:48px}}
+@media(max-width:1100px){.shell{padding:0 22px}.brand-artwork{margin:0 -22px}.workspace{padding:20px 0}.device-column{width:26%;padding-left:15px}.route-column{width:38%;padding:0 16px}.action-column{width:36%;padding-right:16px}.primary-action{font-size:16px;min-height:62px}.launch-heading strong{font-size:18px}.device-row{font-size:13px}.version-label{font-size:13px;margin-right:7px}#firmware{font-size:35px}.preview-selector{font-size:13px}.preview-selector label{padding-left:7px}select{min-width:85px;padding:7px}.guide-item{padding:0 16px}}
+@media(max-width:760px){.shell{padding:0 18px}.brand-artwork{margin:0 -18px}.brand-artwork img{max-width:none}.workspace{display:flex;flex-wrap:wrap;padding:22px 0}.device-column{width:100%;padding:0 0 16px;border-bottom:1px solid #49335f}.device-row{font-size:14px}.version{margin-top:2px}#firmware{font-size:40px}.version-label{font-size:14px;margin-right:12px}.device p{font-size:14px}.route-column{width:100%;border:0;padding:18px 0}.launch-heading strong{font-size:20px}.preview-selector{font-size:14px}.action-column{width:100%;padding:0}.primary-action{font-size:19px}.guide{padding:15px 0}.guide-item{padding:0 9px;display:block}.step-number{display:block;font-size:19px;margin:0 0 5px}.guide h2{font-size:14px}.guide p{font-size:12px}.help{padding:15px}.notes{font-size:13px}footer{font-size:12px;flex-wrap:wrap}footer>span{margin-left:16px;margin-bottom:5px}}
+
+/* Two-column layout after removal of the device card. */
+.workspace .route-column{width:55%;padding:0 0 0 28px;border-right:0}
+.workspace .action-column{width:45%;padding-right:28px}
+@media(max-width:760px){.workspace .route-column{width:100%;padding:0 0 20px;border:0}.workspace .action-column{width:100%;padding:0}}
+
+.run-panel{margin:0 0 20px;border:1px solid #69458f;border-radius:8px;overflow:hidden;background:#100b18}
+.run-heading{margin:0;padding:12px 18px;color:#d3a5ff;border-bottom:1px solid #49335f;font-size:16px}
+#run-frame{display:block;width:100%;height:380px;border:0;background:#100b18}
+
+.offline-info{padding:12px 0;color:#d3a5ff;font-size:15px;line-height:1.8}.offline-info button{display:block;margin-top:8px;padding:8px 14px;border:1px solid #a855f7;border-radius:6px;background:#30243c;color:#e3c7ff;cursor:pointer}
