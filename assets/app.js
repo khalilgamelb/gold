@@ -11,6 +11,14 @@
   var method = 'auto';
   function el(id) { return document.getElementById(id); }
   function text(id, value) { el(id).textContent = value; }
+  function hideStartupScreen() {
+    window.setTimeout(function () {
+      var screen = el('startup-screen');
+      if (screen) screen.classList.add('is-hidden');
+    }, 900);
+  }
+  if (document.readyState === 'complete') hideStartupScreen();
+  else window.addEventListener('load', hideStartupScreen);
   function inList(list, value) { for (var i = 0; i < list.length; i++) { if (list[i] === value) return true; } return false; }
   function inRange(fw) {
     if (typeof fw !== 'string' || !/^\d+\.\d{2}$/.test(fw)) return false;
@@ -51,6 +59,7 @@
     render();
     text('action-message','جارٍ فتح ملفات التشغيل داخل موقع Khalil Game…');
     el('run-panel').hidden = false;
+    el('run-panel').scrollIntoView(true);
     var frame = el('run-frame');
     frame.src = target.url;
     frame.focus();

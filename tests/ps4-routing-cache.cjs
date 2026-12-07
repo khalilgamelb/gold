@@ -3,13 +3,14 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 function env(fw,status=1,online=true){
  const els={},events={},ace={},storage={};let reloads=0,swaps=0;
- const el=id=>els[id]||(els[id]={hidden:false,disabled:false,textContent:'',events:{},addEventListener(k,f){this.events[k]=f},focus(){},contentWindow:{focus(){}},contentDocument:{createElement(){return{}},head:{appendChild(){}}}});
+ const el=id=>els[id]||(els[id]={hidden:false,disabled:false,textContent:'',events:{},classList:{added:[],add(name){this.added.push(name)}},addEventListener(k,f){this.events[k]=f},focus(){},scrollIntoView(){this.scrolledIntoView=true},contentWindow:{focus(){}},contentDocument:{createElement(){return{}},head:{appendChild(){}}}});
  const ac={status,addEventListener(k,f){ace[k]=f},swapCache(){swaps++}};
- const win={applicationCache:ac,addEventListener(k,f){events[k]=f},dispatchEvent(e){if(events[e.type])events[e.type]()}};
- const ctx={window:win,parent:win,navigator:{userAgent:fw===null?'Desktop':`Mozilla PlayStation 4/${fw}`,onLine:online},document:{getElementById:el,addEventListener(){},createEvent(){return{initEvent(t){this.type=t}}}},sessionStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},location:{reload(){reloads++}},console};
+ const win={applicationCache:ac,addEventListener(k,f){events[k]=f},setTimeout(fn){fn()},dispatchEvent(e){if(events[e.type])events[e.type]()}};
+ const ctx={window:win,parent:win,navigator:{userAgent:fw===null?'Desktop':`Mozilla PlayStation 4/${fw}`,onLine:online},document:{readyState:'loading',getElementById:el,addEventListener(){},createEvent(){return{initEvent(t){this.type=t}}}},sessionStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},location:{reload(){reloads++}},console};
  vm.createContext(ctx);return{ctx,el,ac,ace,win,events,reloads:()=>reloads,swaps:()=>swaps};
 }
 const run=(e,p)=>vm.runInContext(read(p),e.ctx);
+{const e=env('14.02');run(e,'assets/app.js');assert(!e.el('startup-screen').classList.added.includes('is-hidden'));e.events.load();assert(e.el('startup-screen').classList.added.includes('is-hidden'));}
 const supported=['13.00','13.02','13.04','13.50','13.52','14.00','14.02'];
 const removed=['9.00','9.03','9.04','9.50','9.51','9.60','10.00','10.01','10.50','10.70','10.71','11.00','11.02','11.50','11.52','12.00','12.02','12.50','12.52'];
 const after=supported;
@@ -53,7 +54,7 @@ for(const [page,reference] of [['index.html','offline.appcache'],['host/index.ht
  assert(match,`${page} must declare the offline manifest`);
  assert.equal(new URL(match[1],new URL(page,deploymentRoot)).href,manifestUrl.href,`${page} must use the repository-relative offline manifest`);
 }
-for(const fw of supported){const e=env(fw);run(e,'assets/offline.js');run(e,'assets/app.js');assert(!e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,fw.startsWith('14.')?'host/ps4-14/index.html':'host/index.html');assert.equal(e.ctx.location.href,undefined);}
+for(const fw of supported){const e=env(fw);run(e,'assets/offline.js');run(e,'assets/app.js');assert(!e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,fw.startsWith('14.')?'host/ps4-14/index.html':'host/index.html');assert(e.el('run-panel').scrolledIntoView,fw);assert.equal(e.ctx.location.href,undefined);}
 for(const fw of supported.slice(0,5)){const e=env(fw);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,'slopkit',fw);}
 for(const fw of supported.slice(5)){const e=env(fw);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,null,fw);}
 for(const fw of removed){const e=env(fw);run(e,'assets/app.js');assert(e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,undefined);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,null,fw);run(e,'host/loader.js');assert(e.el('msgs').textContent.includes('غير مدرج'),fw);run(e,'host/ps4-14/launch.js');assert.equal(e.el('start').events.click,undefined,fw);}

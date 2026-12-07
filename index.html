@@ -8,8 +8,14 @@
   <title>Khalil Game | بوابة PS4</title>
   <link rel="icon" type="image/png" href="khalillogo.png">
   <link rel="stylesheet" href="assets/style.css">
+  <noscript><style>.startup-screen{display:none!important}</style></noscript>
 </head>
 <body>
+  <div id="startup-screen" class="startup-screen" role="status" aria-live="polite">
+    <div class="splash-logo-container"><img src="khalillogo.png" alt="Khalil Game"></div>
+    <div class="splash-progress-container" role="progressbar" aria-label="Loading"><div class="splash-progress-bar"></div></div>
+    <span class="splash-loading-text">LOADING</span>
+  </div>
   <div class="shell">
     <main>
       <h1 class="sr-only" id="page-title">Khalil Game — بوابة تشغيل PS4</h1>
@@ -53,7 +59,7 @@
       </section>
     </main>
 
-    <footer><span>Khalil Game <span class="footer-divider">/</span> بوابة PS4</span></footer>
+    <footer><span>Khalil Game <span class="footer-divider">/</span> بوابة PS4</span><span class="contact-details"><span class="contact-phone">للتواصل: <span dir="ltr">+96176121109</span></span><span class="contact-location">الموقع: لبنان</span></span></footer>
   </div>
   <script src="assets/offline.js"></script>
   <script src="assets/app.js"></script>
