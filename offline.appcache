@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Khalil Game PS4 unified offline 2026-12-07-v9
+# Khalil Game PS4 unified offline 2026-12-17-v14
 
 CACHE:
 ./
@@ -49,6 +49,27 @@ host/ps4-14/patchset-1400.bin
 host/ps4-14/patchset-1402.bin
 host/ps4-14/ps4_offsets.js
 host/ps4-14/style.css
+host/ps4-14.04/index.html
+host/ps4-14.04/h.html
+host/ps4-14.04/host.js
+host/ps4-14.04/host.js?v=fw1404-6a2f08a50adc
+host/ps4-14.04/chain_afunix.js
+host/ps4-14.04/chain_afunix.js?v=fw1404-6a2f08a50adc
+host/ps4-14.04/core.js
+host/ps4-14.04/mem.js
+host/ps4-14.04/int64.js
+host/ps4-14.04/ps4_offsets.js
+host/ps4-14.04/rpc_worker.js
+host/ps4-14.04/payload.bin
+host/ps4-14.04/patches/1404patch.bin
+host/ps4-14.04/patches/hen_1404_v2.bin
+host/ps4-14.04/patches/goldhen_1404.bin
+host/ps4-14.04/stages/01_fire_bh.js
+host/ps4-14.04/stages/02_hen_def.js
+host/ps4-14.04/fw14_patch_kexec_1404.js
+host/ps4-14.04/selftest.html
+host/ps4-14.04/kpayload.bin
+host/ps4-14.04/hen.bin
 host/raw13g/UPSTREAM.json
 host/raw13g/LICENSE
 host/raw13g/core.js
