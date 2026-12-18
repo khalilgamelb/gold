@@ -15,7 +15,7 @@ also requires that archive. Direct site uploads do not need it.
 Upstream: https://github.com/GamerHack/GamerHack.github.io
 Pinned source: d290adc45e15d2ce06bd6d0fa5388b5de868c4d2
 Payload: goldhen_2.4b18.12.bin
-Firmware allowlist: 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02
+Firmware allowlist: 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02, 14.04
 
 Changes: shop branding, exact firmware gates, local paths, cache UI and manifests,
 disabled unsupported telemetry POSTs. Exploit primitives and binary bytes were
@@ -27,6 +27,19 @@ Validation: static dependency and manifest resolution, firmware routing with
 stubbed DOM (no exploit execution), ZIP integrity. Not tested on actual PS4.
 Hardware operation and offline-cache behavior still require a console test.
 Do not update console firmware to match this site.
+
+## Firmware 14.04 (2026-12-18)
+
+The portal recognizes PS4 and reads its firmware from the browser user-agent;
+it does not inspect the console through a separate system API. Firmware 14.04
+is included in the supported-version range and routes to the local
+`host/1404/index.html` host. Its loader, scripts, payloads, and firmware files
+are listed in `offline.appcache` for offline use after the cache is downloaded.
+
+The 14.04 route was statically checked, but was not tested on a PS4. The
+`tests/ps4-routing-cache.cjs` routing/cache test could not be run in the current
+environment because Node.js is unavailable. Successful launch and offline
+behavior on console hardware are not confirmed.
 
 ## 2026-11-03 integration
 
