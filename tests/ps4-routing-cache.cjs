@@ -11,11 +11,11 @@ function env(fw,status=1,online=true){
 }
 const run=(e,p)=>vm.runInContext(read(p),e.ctx);
 {const e=env('14.02');run(e,'assets/app.js');assert(!e.el('startup-screen').classList.added.includes('is-hidden'));e.events.load();assert(e.el('startup-screen').classList.added.includes('is-hidden'));}
-const supported=['13.00','13.02','13.04','13.50','13.52','14.00','14.02'];
+const supported=['13.00','13.02','13.04','13.50','13.52','14.00','14.02','14.04'];
 const removed=['9.00','9.03','9.04','9.50','9.51','9.60','10.00','10.01','10.50','10.70','10.71','11.00','11.02','11.50','11.52','12.00','12.02','12.50','12.52'];
-const after=supported;
+const after=supported.slice(0,-1);
 const options=[...read('index.html').matchAll(/<option value="(\d+\.\d{2})">/g)].map(m=>m[1]);
-assert.deepStrictEqual(options,['14.02','14.00','13.52','13.50','13.04','13.02','13.00']);
+assert.deepStrictEqual(options,['14.04','14.02','14.00','13.52','13.50','13.04','13.02','13.00']);
 const cacheEntries=read('offline.appcache').split(/\r?\n/).reduce((entries,line)=>{
   const value=line.trim();
   if(value==='CACHE:') return {section:'CACHE',items:entries.items};
@@ -54,7 +54,7 @@ for(const [page,reference] of [['index.html','offline.appcache'],['host/index.ht
  assert(match,`${page} must declare the offline manifest`);
  assert.equal(new URL(match[1],new URL(page,deploymentRoot)).href,manifestUrl.href,`${page} must use the repository-relative offline manifest`);
 }
-for(const fw of supported){const e=env(fw);run(e,'assets/offline.js');run(e,'assets/app.js');assert(!e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,fw.startsWith('14.')?'host/ps4-14/index.html':'host/index.html');assert(e.el('run-panel').scrolledIntoView,fw);assert.equal(e.ctx.location.href,undefined);}
+for(const fw of supported){const e=env(fw);run(e,'assets/offline.js');run(e,'assets/app.js');assert(!e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,fw==='14.04'?'host/1404/index.html':fw.startsWith('14.')?'host/ps4-14/index.html':'host/index.html');assert(e.el('run-panel').scrolledIntoView,fw);assert.equal(e.ctx.location.href,undefined);}
 for(const fw of supported.slice(0,5)){const e=env(fw);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,'slopkit',fw);}
 for(const fw of supported.slice(5)){const e=env(fw);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,null,fw);}
 for(const fw of removed){const e=env(fw);run(e,'assets/app.js');assert(e.el('launch').disabled,fw);e.el('launch').events.click();assert.equal(e.el('run-frame').src,undefined);run(e,'host/guard.js');assert.equal(e.ctx.omarGroup,null,fw);run(e,'host/loader.js');assert(e.el('msgs').textContent.includes('غير مدرج'),fw);run(e,'host/ps4-14/launch.js');assert.equal(e.el('start').events.click,undefined,fw);}

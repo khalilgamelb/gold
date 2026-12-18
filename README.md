@@ -15,7 +15,7 @@ also requires that archive. Direct site uploads do not need it.
 Upstream: https://github.com/GamerHack/GamerHack.github.io
 Pinned source: d290adc45e15d2ce06bd6d0fa5388b5de868c4d2
 Payload: goldhen_2.4b18.12.bin
-Firmware allowlist: 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02, 14.04
+Firmware allowlist: 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02
 
 Changes: shop branding, exact firmware gates, local paths, cache UI and manifests,
 disabled unsupported telemetry POSTs. Exploit primitives and binary bytes were
