@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Khalil Game PS4 unified offline 2026-12-18-v10
+# Khalil Game PS4 unified offline 2026-12-18-v11
 
 CACHE:
 host/1404/UPSTREAM.json
@@ -116,6 +116,7 @@ host/slopkit/ps4_offsets.js
 host/slopkit/rpc_worker.js
 index.html
 khalillogo.png
+khalilgamelogo2.png
 LICENSE-PSFree.txt
 
 host/ps4-14/patchset-1300.bin
