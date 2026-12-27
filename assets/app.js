@@ -27,7 +27,7 @@
     return version >= 1300 && version <= 1405;
   }
   function routeFor(fw) {
-    if (fw === '14.05') return {name:'GoldHEN · 14.05',status:'مسار 14.05 المحلي',url:'host/1405/index.html',detail:'تشغيل GoldHEN أو HEN بإصدار 14.05 داخل الواجهة. تظهر النتيجة في صفحة التشغيل.'};
+    if (fw === '14.05') return {name:'GoldHEN · 14.05',status:'مسار 14.05 المحلي',url:'host/1405/index.html',detail:'تشغيل GoldHEN أو nexHEN بإصدار 14.05 داخل الواجهة. تظهر النتيجة في صفحة التشغيل.'};
     if (fw === '14.04') return {name:'GoldHEN · 14.04',status:'مسار 14.04 المحلي',url:'host/1404/index.html',detail:'تشغيل GoldHEN أو HEN بإصدار 14.04 داخل الواجهة. تظهر النتيجة في صفحة التشغيل.'};
     if (fw === '14.00' || fw === '14.02' || (method === 'afterglow' && inList(afterglowFirmwares, fw))) return {name:'Afterglow · '+fw,status:'موثّق لدى المطوّر — يحتاج اختبار جهازك',url:'host/ps4-14/index.html',detail:'تشغيل Afterglow مع GoldHEN 2.4b18.14 داخل الواجهة. انتظر رسالة الأداة؛ يحتاج هذا المسار اختباراً على الجهاز.'};
     var listed = ["13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04", "14.05"];
@@ -44,7 +44,7 @@
     el('method-choice').hidden = !inList(afterglowFirmwares,fw) || fw === '14.00' || fw === '14.02';
     text('route-title', selected ? selected.name : (outsideRange ? 'خارج نطاق الموقع' : 'الإصدار غير مدرج'));
     text('route-status', selected ? selected.status : 'التشغيل غير متاح');
-    text('route-detail', selected ? selected.detail : (outsideRange ? 'هذه الواجهة مخصصة للإصدارات من 13.00 إلى 14.05 فقط. لن يبدأ التشغيل على هذا الإصدار.' : 'لا يوجد رابط تشغيل مُعد لهذا الإصدار، حتى لو كان ضمن النطاق. راجع رقم النظام؛ لا تختَر إصدارًا مختلفًا عنه.'));
+    text('route-detail', selected ? selected.detail : (outsideRange ? 'هذه الواجهة مخصصة للإصدارات من 13.00 إلى 14.04 فقط. لن يبدأ التشغيل على هذا الإصدار.' : 'لا يوجد رابط تشغيل مُعد لهذا الإصدار، حتى لو كان ضمن النطاق. راجع رقم النظام؛ لا تختَر إصدارًا مختلفًا عنه.'));
     el('launch').disabled = !isPS4 || !selected || !firmware || launching || cacheBlocked();
     text('launch-label', !isPS4 ? 'افتح من متصفح PS4 للتشغيل' : (!selected ? 'الإصدار غير مدرج' : (launching ? 'التشغيل جارٍ…' : (cacheBlocked() ? 'انتظر اكتمال حفظ الموقع…' : 'تشغيل GoldHEN'))));
     text('launch-caption', selected ? 'التشغيل داخل الواجهة نفسها، دون تحويل إلى موقع آخر.' : 'لن تبدأ طريقة غير مطابقة للإصدار.');

@@ -4,11 +4,17 @@
   var ac = window.applicationCache;
   var status = document.getElementById('offline-status');
   var reload = document.getElementById('offline-reload');
-  var pending = !!ac, running = false;
+  var pending = !!ac, running = false, renderQueued = false;
   function busy() { return !!ac && (ac.status === 2 || ac.status === 3); }
   function changed(message) {
     status.textContent = message;
-    var event = document.createEvent('Event'); event.initEvent('omar-cache-change', false, false); window.dispatchEvent(event);
+    if (renderQueued) return;
+    renderQueued = true;
+    var notify = function () {
+      renderQueued = false;
+      var event = document.createEvent('Event'); event.initEvent('omar-cache-change', false, false); window.dispatchEvent(event);
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(notify); else window.setTimeout(notify, 0);
   }
   window.OmarOffline = {
     blocked: function () { if (ac && ac.status === 4) return true;
