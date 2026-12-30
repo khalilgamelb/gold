@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100b18">
-  <meta name="description" content="Khalil Game — بوابة PS4 للإصدارات من 13.00 إلى 14.04، وملفات GoldHEN المحلية حسب الإصدار.">
+  <meta name="description" content="Khalil Game — بوابة PS4 للإصدارات من 13.00 إلى 14.05، وملفات GoldHEN المحلية حسب الإصدار.">
   <title>Khalil Game | بوابة PS4</title>
   <link rel="icon" type="image/png" href="khalillogo.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -25,6 +25,11 @@
       <div class="offline-info" role="status" aria-live="polite"><span id="offline-status">جارٍ فحص الحفظ دون إنترنت…</span><button id="offline-reload" type="button" hidden>تحميل النسخة المحفوظة الجديدة</button></div>
       <section class="workspace" aria-labelledby="page-title">
         <div class="route-column">
+          <div class="firmware-card" aria-live="polite">
+            <span class="firmware-card-label">إصدار الجهاز</span>
+            <strong id="firmware-value" dir="ltr">—</strong>
+            <span id="firmware-state" class="firmware-state">جارٍ القراءة…</span>
+          </div>
           <div id="desktop-preview" class="preview-selector" hidden>
             <label for="preview-firmware">معاينة طريقة التشغيل لإصدار:</label>
             <select id="preview-firmware" dir="ltr">
@@ -50,6 +55,11 @@
           <button id="launch" class="primary-action" type="button" disabled><span class="play-icon" aria-hidden="true">▶</span><span id="launch-label">انتظر قراءة الإصدار</span></button>
           <p class="launch-caption" id="launch-caption">يبدأ التشغيل داخل هذه الواجهة.</p>
           <p id="action-message" class="action-message" role="status"></p>
+          <div id="launch-loading" class="launch-loading" role="status" aria-live="polite" hidden>
+            <span class="loading-bar" aria-hidden="true"></span>
+            <span>انتظر، جارٍ تجهيز التشغيل…</span>
+          </div>
+          <button id="retry-launch" class="secondary-action" type="button" hidden>إعادة المحاولة</button>
           <noscript><p class="notice">فعّل JavaScript في المتصفح حتى يتم التعرّف على الإصدار وإظهار زر التشغيل.</p></noscript>
         </div>
 

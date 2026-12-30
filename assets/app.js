@@ -7,6 +7,9 @@
   var preview = '14.05';
   var selected = null;
   var launching = false;
+  var loadingLogo = false;
+  var launchTimer = null;
+  var lastLaunchError = false;
   var afterglowFirmwares = ["13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02"];
   var method = 'auto';
   function el(id) { return document.getElementById(id); }
@@ -24,10 +27,10 @@
     if (typeof fw !== 'string' || !/^\d+\.\d{2}$/.test(fw)) return false;
     var parts = fw.split('.');
     var version = parseInt(parts[0], 10) * 100 + parseInt(parts[1], 10);
-    return version >= 1300 && version <= 1405;
+    return version >= 1300 && version <= 1405;           
   }
   function routeFor(fw) {
-    if (fw === '14.05') return {name:'GoldHEN · 14.05',status:'مسار 14.05 المحلي',url:'host/1405/index.html',detail:'تشغيل GoldHEN أو nexHEN بإصدار 14.05 داخل الواجهة. تظهر النتيجة في صفحة التشغيل.'};
+    if (fw === '14.05') return {name:'GoldHEN 14.05',status:'مسار 14.05 المحلي',url:'host/1405/index.html',detail:'تشغيل GoldHEN أو HEN بإصدار 14.05 داخل الواجهة.'};
     if (fw === '14.04') return {name:'GoldHEN · 14.04',status:'مسار 14.04 المحلي',url:'host/1404/index.html',detail:'تشغيل GoldHEN أو HEN بإصدار 14.04 داخل الواجهة. تظهر النتيجة في صفحة التشغيل.'};
     if (fw === '14.00' || fw === '14.02' || (method === 'afterglow' && inList(afterglowFirmwares, fw))) return {name:'Afterglow · '+fw,status:'موثّق لدى المطوّر — يحتاج اختبار جهازك',url:'host/ps4-14/index.html',detail:'تشغيل Afterglow مع GoldHEN 2.4b18.14 داخل الواجهة. انتظر رسالة الأداة؛ يحتاج هذا المسار اختباراً على الجهاز.'};
     var listed = ["13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04", "14.05"];
@@ -40,14 +43,19 @@
     var fw = firmware || (!isPS4 ? preview : null);
     var outsideRange = fw && !inRange(fw);
     selected = routeFor(fw);
+    text('firmware-value', fw || '—');
+    text('firmware-state', !isPS4 ? 'معاينة على الكمبيوتر' : (selected ? 'جاهز للتشغيل' : (outsideRange ? 'الإصدار غير مدعوم' : 'الإصدار غير مدرج')));
+    el('firmware-state').className = 'firmware-state' + (selected ? ' is-ready' : (outsideRange ? ' is-error' : ''));
     el('desktop-preview').hidden = isPS4;
     el('method-choice').hidden = !inList(afterglowFirmwares,fw) || fw === '14.00' || fw === '14.02';
     text('route-title', selected ? selected.name : (outsideRange ? 'خارج نطاق الموقع' : 'الإصدار غير مدرج'));
     text('route-status', selected ? selected.status : 'التشغيل غير متاح');
-    text('route-detail', selected ? selected.detail : (outsideRange ? 'هذه الواجهة مخصصة للإصدارات من 13.00 إلى 14.04 فقط. لن يبدأ التشغيل على هذا الإصدار.' : 'لا يوجد رابط تشغيل مُعد لهذا الإصدار، حتى لو كان ضمن النطاق. راجع رقم النظام؛ لا تختَر إصدارًا مختلفًا عنه.'));
+    text('route-detail', selected ? selected.detail : (outsideRange ? 'هذه الواجهة مخصصة للإصدارات من 13.00 إلى 14.05 فقط. لن يبدأ التشغيل على هذا الإصدار.' : 'لا يوجد رابط تشغيل مُعد لهذا الإصدار، حتى لو كان ضمن النطاق. راجع رقم النظام؛ لا تختَر إصدارًا مختلفًا عنه.'));
     el('launch').disabled = !isPS4 || !selected || !firmware || launching || cacheBlocked();
     text('launch-label', !isPS4 ? 'افتح من متصفح PS4 للتشغيل' : (!selected ? 'الإصدار غير مدرج' : (launching ? 'التشغيل جارٍ…' : (cacheBlocked() ? 'انتظر اكتمال حفظ الموقع…' : 'تشغيل GoldHEN'))));
     text('launch-caption', selected ? 'التشغيل داخل الواجهة نفسها، دون تحويل إلى موقع آخر.' : 'لن تبدأ طريقة غير مطابقة للإصدار.');
+    el('launch-loading').hidden = !loadingLogo;
+    el('retry-launch').hidden = !lastLaunchError;
   }
   el('launch-method').addEventListener('change',function(){method=this.value;render();});
   el('preview-firmware').addEventListener('change', function () { preview = this.value; render(); });
@@ -57,17 +65,32 @@
     if (!target) return;
 
     launching = true;
+    loadingLogo = true;
+    lastLaunchError = false;
     if (window.OmarOffline) window.OmarOffline.begin();
     render();
     text('action-message','جارٍ فتح ملفات التشغيل داخل موقع Khalil Game…');
     el('run-panel').hidden = false;
     el('run-panel').scrollIntoView(true);
     var frame = el('run-frame');
+    if (launchTimer) window.clearTimeout(launchTimer);
+    launchTimer = window.setTimeout(function () {
+      if (!launching) return;
+      launching = false;
+      loadingLogo = false;
+      lastLaunchError = true;
+      text('action-message','تعذّر فتح مسار التشغيل بسرعة. أعد المحاولة بعد اكتمال حفظ الموقع.');
+      render();
+    }, 45000);
     frame.src = target.url;
     frame.focus();
   });
   el('run-frame').addEventListener('load', function () {
     if (!launching) return;
+    if (launchTimer) { window.clearTimeout(launchTimer); launchTimer = null; }
+    loadingLogo = false;
+    lastLaunchError = false;
+    render();
     try {
       var doc = this.contentDocument;
       // Keep the shop artwork in the outer page; show the actual loader output.
@@ -80,6 +103,15 @@
       text('action-message','تعذّر عرض صفحة التشغيل. أعد فتح الموقع مع اتصال بالإنترنت.');
     }
   });
+  el('run-frame').addEventListener('error', function () {
+    if (launchTimer) { window.clearTimeout(launchTimer); launchTimer = null; }
+    launching = false;
+    loadingLogo = false;
+    lastLaunchError = true;
+    text('action-message','تعذّر تحميل مسار التشغيل. تأكد من حفظ الموقع ثم أعد المحاولة.');
+    render();
+  });
+  el('retry-launch').addEventListener('click', function () { el('launch').click(); });
   window.addEventListener('pageshow',function () { render(); });
   document.addEventListener('keydown', function (event) {
     var key = event.keyCode || event.which;

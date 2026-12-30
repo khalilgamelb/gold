@@ -1,13 +1,11 @@
 {
-  ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "LICENSE-PSFree.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
-  "README.md": "b48df3c2017db5144a304f34814ae1322b05d6b4a6da893cc838076f53421650",
+  "README.md": "a103d8b98c85d52f1714071d15533d1ad25c541a14e2159fb35d8f8a0292a210",
   "UPDATE-2026-11-08.md": "3fd138eb341b83dd94cafc2a803bfb8d7027eef8ec8d5db8c270113357679897",
   "UPDATE-2026-11-16.md": "0af91a08362b4cdd120a708f0d230f0657141febd8bcc8d9e9eaa180b42fb267",
-  "assets/app.js": "850537a799f1c238f8860c342b07698c44daa3a31d77d08678c37f3044c1f3b1",
+  "assets/app.js": "8b8d0a4fce5adf11634ab3a03f4c61708ad7af5fb0a532717fc9fab132a3fadd",
   "assets/offline.js": "da2c5727527f778c00d19f2d5902e5317ad831be9ce7c0003f3989232926b61b",
-  "assets/omar-interface.png": "952795571172d7ccc98574ef6eb3b91962f4b36a11348a95aa820fd16de6864e",
-  "assets/style.css": "a30098495ed962c3cf89253afcd61c45f200dd400124196720a05503bcf3d668",
+  "assets/style.css": "209f593fb41f1614e94cfaa2eac44e961b6dc6195bb65cc1995ad79c45780dc5",
   "credits.html": "599560009a7a120a7aeb00723be14908f5641eafc98a52ee273dcd19f1c098f3",
   "host/cache-slopkit.html": "3736276071b7ff223e062089feeb4c7236b6bd1e7a0c95963d1092da0f09cda8",
   "host/cache.js": "50b47e8a8b46215dda551287306d49c5ced31401307b86cff0e51aa9a4961d03",
@@ -32,8 +30,6 @@
   "host/ps4-13/payload2.bin": "df3f27c1b35bc7c40e3a08caab948930914dc7d0301a73b68945cf6ffe40ea12",
   "host/ps4-13/ps4_offsets.js": "78ed435a460d0404aadd049c25545ba8c07f513906cbfb1e55e0821cc770ca7f",
   "host/ps4-13/rpc_worker.js": "2d030c4cc92f46f96e1e4aea0463e1cde84e7f9a2ec17411473880a0c3f4e682",
-  "host/ps4-14/.gitignore": "f14b3ec7a2da1c6be0f5f85db8320164d0cac821d1bd9af21966b758662ea77c",
-  "host/ps4-14/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "host/ps4-14/LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
   "host/ps4-14/LICENSE-raw13g": "2ec58a4da676a8401fdf946c0238a458adb9dc7119e772646322caa4fefa2f68",
   "host/ps4-14/README.md": "57cd01cacba95c57bae3184b3d66638e4e8fb42a4a9343931d1dc9e2967e19dc",
@@ -90,8 +86,8 @@
   "host/slopkit/patches/1352.bin": "adfb9771904f71cd1f5a82cbded8ac46c7ffeb3df974579535cf711904ac347e",
   "host/slopkit/ps4_offsets.js": "5e680cda8ce6894d2b48a38ccc9dbe6049fa2f29c4b3c210a6ac0945b0f84e52",
   "host/slopkit/rpc_worker.js": "483925eafec03037596a71b95f046ba0ed1ab9018300ffd5ff718e2ce8c181dd",
-  "index.html": "5d5c70595a56d5f5000e467607a683ad479feddfbd897ad3b46280b2418f8f93",
-  "khalillogo.png": "863c154b17431f15a4695f900ab04c8f65989ff13fb8b862bf4249856078cdde",
-  "offline.appcache": "b6f779f9758c3309460ab0e4cefbecbf36b19f640fb815721734eab48e587640",
-  "tests/ps4-routing-cache.cjs": "89d36225123430f97c10d3f77e4837f1928f317bd3d8f27e416a22dd9355f273"
+  "index.html": "3e1db12a7640fe4b747b1bf2194e9e5db15977b48ca334edb51a4e7f26db6510",
+  "khalillogo.png": "95c4aa32a3a6b83329dbbf85d21fe82debbc9aa91455e99b95f17c65f3ae2df6",
+  "offline.appcache": "99416a11482742fc5466a90ad4b616b3e8883e13a9a6a86c1dd7713bda101e04",
+  "tests/ps4-routing-cache.cjs": "9e9a1f407b35f1c1cec15a953b4cf27097f4fc0e70224ee227b1acd22647d044"
 }

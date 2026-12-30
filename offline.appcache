@@ -1,16 +1,7 @@
 CACHE MANIFEST
-# Khalil Game PS4 unified offline 2026-12-27-v17
+# Khalil Game PS4 unified offline 2026-12-18-v11
 
 CACHE:
-host/1405/README.md
-host/1405/cache.appcache
-host/1405/cache.html
-host/1405/f.ttf
-host/1405/goldhen.bin
-host/1405/index.html
-host/1405/netlify-hud.js
-host/1405/nexhen.bin
-host/1405/rpc_worker.js
 host/1404/UPSTREAM.json
 host/1404/README.md
 host/1404/cache.appcache
@@ -46,6 +37,13 @@ host/1404/bin/patches/1350.bin
 host/1404/bin/patches/1352.bin
 host/1404/bin/patches/1400.bin
 host/1404/bin/patches/1402.bin
+host/1405/cache.html
+host/1405/Cache.manifest
+host/1405/f.ttf
+host/1405/goldhen.bin
+host/1405/index.html
+host/1405/main.js
+host/1405/rpc_worker.js
 ./
 assets/app.js
 assets/offline.js

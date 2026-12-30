@@ -8,7 +8,7 @@ button:focus,a:focus,select:focus{outline:3px solid #d6b3ff;outline-offset:5px}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0)}
 .shell{max-width:1500px;margin:0 auto;padding:0 30px}
-.startup-screen{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;transition:opacity .22s ease-out,visibility .22s ease-out;contain:paint}
+.startup-screen{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#000;transition:opacity .3s ease-out,visibility .3s ease-out}
 .startup-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .splash-logo-container{display:flex;justify-content:center;align-items:center;max-width:270px;width:82%;margin-bottom:25px}
 .splash-logo-container img{width:100%;height:auto;max-height:292px;object-fit:contain}
@@ -19,7 +19,7 @@ button:focus,a:focus,select:focus{outline:3px solid #d6b3ff;outline-offset:5px}
 @keyframes splash-pulse{0%,100%{opacity:.4}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.startup-screen{transition:none}.splash-progress-bar{width:100%;animation:none}.splash-loading-text{animation:none;opacity:1}}
 .brand-artwork{margin:0 -30px;border-bottom:1px solid #69458f;background:#100b18}
-.brand-artwork img{display:block;width:100%;max-width:900px;height:420px;object-fit:contain;margin:0 auto;content-visibility:auto}
+.brand-artwork img{display:block;width:100%;max-width:900px;height:420px;object-fit:contain;margin:0 auto}
 .workspace{display:flex;align-items:center;padding:24px 0;border-bottom:1px solid #49335f}
 .device-column{width:26%;padding-left:24px}
 .route-column{width:40%;padding:0 24px;border-right:1px solid #49335f;border-left:1px solid #49335f}
@@ -47,6 +47,11 @@ select{color:#f0dfff;background:#21162b;border:1px solid #69458f;border-radius:6
 .play-icon{font:18px Arial,sans-serif;margin-left:12px}
 .launch-caption{margin:10px 0 0;font-size:13px;line-height:1.8;color:#b5a5c4;text-align:center}
 .action-message{color:#e3c7ff;line-height:1.8;font-size:14px;margin:8px 0 0;min-height:0}
+.launch-loading{display:flex;justify-content:center;align-items:center;margin:16px auto 0;color:#d3a5ff;font-size:14px;line-height:1.6;text-align:center}
+.firmware-card{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:13px 16px;border:1px solid #69458f;border-radius:8px;background:linear-gradient(135deg,#171021,#100b18);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.firmware-card-label{color:#b5a5c4;font-size:13px}.firmware-card strong{font-size:25px;color:#f3e8ff;letter-spacing:.03em}.firmware-state{margin-right:auto;color:#a855f7;font-size:12px}.firmware-state.is-ready{color:#86efac}.firmware-state.is-error{color:#fca5a5}
+.secondary-action{display:block;margin:12px auto 0;padding:9px 18px;border:1px solid #8051a8;border-radius:6px;background:transparent;color:#e3c7ff;font:inherit;cursor:pointer}.secondary-action:hover,.secondary-action:focus{background:#241633}
+.loading-bar{width:110px;height:3px;margin-left:10px;border-radius:99px;background:linear-gradient(90deg,transparent,#c084fc,transparent);background-size:200% 100%;animation:loading-bar 1.1s linear infinite}@keyframes loading-bar{from{background-position:200% 0}to{background-position:-200% 0}}
 .guide{display:flex;border-bottom:1px solid #49335f;padding:17px 0}
 .guide-item{width:33.333%;display:flex;align-items:center;padding:0 24px;border-left:1px solid #49335f}
 .guide-item:first-child{padding-right:0}.guide-item:last-child{border-left:0}
@@ -82,32 +87,3 @@ footer{display:flex;align-items:center;justify-content:space-between;border-top:
 
 .offline-info{padding:12px 0;color:#d3a5ff;font-size:15px;line-height:1.8}.offline-info button{display:block;margin-top:8px;padding:8px 14px;border:1px solid #a855f7;border-radius:6px;background:#30243c;color:#e3c7ff;cursor:pointer}
 @media(max-width:760px){.splash-progress-container{width:155px}}
-
-/* Refined home layout */
-body{background:radial-gradient(circle at 50% -10%,#2a1640 0,#100b18 42%,#09060d 100%)}
-.shell{max-width:1120px;padding:0 24px}
-.brand-artwork{margin:0 -24px;border-bottom:1px solid #69458f;background:linear-gradient(180deg,#120a1d,#100b18)}
-.brand-artwork img{height:330px;max-width:760px}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:24px 0 0;padding:26px;border:1px solid #49335f;border-radius:18px;background:linear-gradient(135deg,rgba(42,22,64,.8),rgba(20,12,30,.92));box-shadow:0 18px 55px rgba(0,0,0,.25)}
-.workspace .route-column{width:auto;padding:0 28px 0 0;border:0;border-left:1px solid #49335f;order:1}
-.workspace .action-column{width:auto;padding:0 0 0 28px;order:2;display:flex;flex-direction:column;justify-content:center}
-.preview-selector{margin:0 0 18px;padding:10px 12px;border:1px solid #49335f;border-radius:10px;background:rgba(16,11,24,.6)}
-.preview-selector label{padding-left:0}
-.launch-info{padding:18px 0 0}
-.launch-heading{gap:10px}
-.launch-heading strong{font-size:23px;color:#eddbff}
-.route-status{background:#21162b;color:#e3c7ff;border-color:#8f5ac1;padding:4px 10px}
-.launch-info p{color:#cbbbd7}
-.primary-action{min-height:70px;border-radius:12px;letter-spacing:.1px}
-.launch-caption{color:#c4b2d1}
-.run-panel{margin-top:24px;border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.2)}
-footer{margin-top:20px;padding-top:18px}
-@media(max-width:760px){
-  .shell{padding:0 18px}
-  .brand-artwork{margin:0 -18px}
-  .brand-artwork img{height:210px}
-  .workspace{display:flex;gap:0;margin-top:18px;padding:20px;border-radius:14px}
-  .workspace .route-column{width:100%;padding:0 0 20px;border-left:0;border-bottom:1px solid #49335f}
-  .workspace .action-column{width:100%;padding:20px 0 0}
-  .launch-heading strong{font-size:20px}
-}
